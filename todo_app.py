@@ -6,6 +6,7 @@ import sys
 from datetime import datetime
 
 DATA_FILE = "tasks.json"
+VERSION = "1.0.0"
 
 
 def load_tasks():
@@ -70,7 +71,6 @@ def delete_task(task_id):
 
 
 def print_help():
-    # TODO: add a --version flag
     print(
         """Usage:
   python todo_app.py add <title>       Add a new task
@@ -78,6 +78,7 @@ def print_help():
   python todo_app.py list --all        List all tasks (including done)
   python todo_app.py done <id>         Mark a task as complete
   python todo_app.py delete <id>       Delete a task
+  python todo_app.py --version         Show version
 """
     )
 
@@ -88,6 +89,10 @@ def main():
         return
 
     cmd = sys.argv[1]
+
+    if cmd == "--version":
+        print(f"todo_app {VERSION}")
+        return
 
     if cmd == "add":
         if len(sys.argv) < 3:
